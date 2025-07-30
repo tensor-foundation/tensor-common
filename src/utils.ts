@@ -132,7 +132,7 @@ export function partitionByKeySingle<T>(
   return out;
 }
 
-/** Earlier items take precedence IF `getKey` is specified. */
+/** Deduplicates a list of items. Stable order of items after deduplication. */
 export const dedupeList = <T, K>(arr: Array<T>, getKey?: (item: T) => K) => {
   if (!getKey) {
     return [...new Set(arr)];
