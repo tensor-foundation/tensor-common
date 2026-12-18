@@ -21,9 +21,12 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-node@v3
-      - run: yarn
+        with:
+          node-version: 22.x
+      - run: corepack enable pnpm
+      - run: pnpm install --frozen-lockfile
         working-directory: ./packages/solana-v1-contrib
-      - run: yarn build
+      - run: pnpm build
         working-directory: ./packages/solana-v1-contrib
-      - run: yarn test
+      - run: pnpm test
         working-directory: ./packages/solana-v1-contrib

@@ -1,0 +1,10 @@
+# Packages with an install script. None of them needs it here.
+allowBuilds:
+  bigint-buffer: false
+  bufferutil: false
+  fsevents: false
+  utf-8-validate: false
+
+# A flat node_modules: with pnpm's default layout, tsc cannot name
+# @metaplex-foundation/beet in the declarations of src/metaplex/token_rules.ts (TS2742).
+nodeLinker: hoisted
