@@ -1,0 +1,12 @@
+# 7 days, in minutes
+minimumReleaseAge: 10080
+
+# Packages with an install script. None of them needs it here.
+allowBuilds:
+  fsevents: false
+
+# The packages named in these lines ask for versions with known vulnerabilities.
+# Remove a line once its package no longer does.
+overrides:
+  glob@<14.0.6: ^14.0.6 # mocha
+  serialize-javascript@<7.1.3: ^7.1.3 # mocha

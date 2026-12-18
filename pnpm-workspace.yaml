@@ -1,0 +1,27 @@
+# 7 days, in minutes
+minimumReleaseAge: 10080
+
+# Packages with an install script. None of them needs it here.
+allowBuilds:
+  bigint-buffer: false
+  bufferutil: false
+  fsevents: false
+  utf-8-validate: false
+
+# A flat node_modules: with pnpm's default layout, tsc cannot name
+# @metaplex-foundation/beet in the declarations of src/metaplex/token_rules.ts (TS2742).
+nodeLinker: hoisted
+
+# The packages named in these lines ask for versions with known vulnerabilities.
+# Remove a line once its package no longer does.
+overrides:
+  glob@<14.0.6: ^14.0.6 # mocha
+  jayson@<5: ^5.1.0 # @solana/web3.js (jayson 4 needs old versions of uuid and stream-json)
+  serialize-javascript@<7.1.3: ^7.1.3 # mocha
+  toml@<5.0.1: ^5.0.1 # @coral-xyz/anchor
+
+audit:
+  ignore:
+    # bigint-buffer (used by @solana/spl-token): buffer overflow in its compiled code, not fixed in any version.
+    # Its install script is blocked above, so only its JavaScript version runs, which is not affected.
+    - GHSA-3gc7-fjrx-p6mg
