@@ -22,7 +22,7 @@
   "dependencies": {
     "@solana/web3.js": "^1.91.1",
     "@tensor-hq/ts-utils": "^0.1.0",
-    "bn.js": "^5.2.1",
+    "bn.js": "^5.2.3",
     "bs58": "^5.0.0",
     "buffer": "^6.0.3",
     "exponential-backoff": "^3.1.1"
