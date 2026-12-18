@@ -11,7 +11,7 @@
     "/dist/cjs/**/*"
   ],
   "scripts": {
-    "test": "ts-mocha -p ./tsconfig.cjs.json \"tests/**/*.test.ts\"",
+    "test": "ts-mocha -p ./tsconfig.cjs.json --sort \"tests/**/*.test.ts\"",
     "build": "rm -rf ./dist && tsc && tsc -p tsconfig.cjs.json",
     "publish:private": "pnpm build && pnpm publish --no-git-checks --@tensor-hq:registry=https://npm.pkg.github.com",
     "publish:public": "pnpm build && npm publish --access public --@tensor-hq:registry=https://registry.npmjs.org",
